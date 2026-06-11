@@ -2,6 +2,7 @@ import { AlibabaPlugin } from "./provider/alibaba"
 import { AmazonBedrockPlugin } from "./provider/amazon-bedrock"
 import { AnthropicPlugin } from "./provider/anthropic"
 import { AzureCognitiveServicesPlugin, AzurePlugin } from "./provider/azure"
+import { CausewayPlugin } from "./provider/causeway"
 import { CerebrasPlugin } from "./provider/cerebras"
 import { CloudflareAIGatewayPlugin } from "./provider/cloudflare-ai-gateway"
 import { CloudflareWorkersAIPlugin } from "./provider/cloudflare-workers-ai"
@@ -37,6 +38,7 @@ export const ProviderPlugins = [
   AnthropicPlugin,
   AzureCognitiveServicesPlugin,
   AzurePlugin,
+  CausewayPlugin,
   CerebrasPlugin,
   CloudflareAIGatewayPlugin,
   CloudflareWorkersAIPlugin,
