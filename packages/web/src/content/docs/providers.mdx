@@ -2377,6 +2377,66 @@ The `limit` fields allow OpenCode to understand how much context you have left. 
 
 ---
 
+### Causeway
+
+[Causeway](https://causeway.dev) is an OpenAI-compatible model gateway. Use it as a custom provider with the bundled `@ai-sdk/openai-compatible` package — no extra install.
+
+1. Create a Causeway API key (it starts with `cw-live-`).
+
+2. Run the `/connect` command and scroll down to **Other**.
+
+   ```txt
+   /connect
+   ```
+
+3. Enter `causeway` as the provider id.
+
+   ```txt
+   ┌  Add credential
+   │
+   ◇  Enter provider id
+   │  causeway
+   └
+   ```
+
+4. Paste your Causeway API key.
+
+   ```txt
+   ┌ Enter your API key
+   │  cw-live-...
+   └ enter
+   ```
+
+5. Add Causeway to your opencode config.
+
+   ```json title="opencode.json"
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "provider": {
+       "causeway": {
+         "npm": "@ai-sdk/openai-compatible",
+         "name": "Causeway",
+         "options": {
+           "baseURL": "https://api.causeway.dev/v1",
+           "apiKey": "{env:CAUSEWAY_API_KEY}"
+         },
+         "models": {
+           "anthropic/claude-haiku-4-5": { "name": "Claude Haiku 4.5 (via Causeway)" },
+           "deepseek/deepseek-chat": { "name": "DeepSeek Chat (via Causeway)" }
+         }
+       }
+     }
+   }
+   ```
+
+6. Run the `/models` command and select a Causeway model.
+
+   ```txt
+   /models
+   ```
+
+---
+
 ## Troubleshooting
 
 If you are having trouble with configuring a provider, check the following:
